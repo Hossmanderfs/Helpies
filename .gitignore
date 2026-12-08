@@ -1,0 +1,13 @@
+# Copias de seguridad hechas durante el rediseño
+_respaldo_antes_rediseno/
+
+# Paquetes viejos del sitio
+*.zip
+
+# Íconos originales sin renombrar (ya están como icono-*.webp)
+81_sin_titulo_*.webp
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store

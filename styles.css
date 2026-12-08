@@ -1,0 +1,1364 @@
+/* ==========================================================
+   HELPÍES - Hoja de estilos común a todas las páginas
+   Paleta tomada del logo: azul, morado, rojo y amarillo
+   ========================================================== */
+
+:root {
+  --azul: #3ab4ff;
+  --morado: #b07be5;
+  --morado-oscuro: #8a5cf0;
+  --rojo: #ff4040;
+  --amarillo: #f9c74f;
+  --negro: #0b0b12;
+  --espacio: #14113a;
+  --espacio-claro: #231d5c;
+  --texto: #222;
+  --blanco: #fff;
+  --borde: 4px solid var(--negro);
+  --fuente: "Fredoka", "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--blanco);
+  background-color: var(--espacio);
+  /* Fondo estrellado: varias capas de puntos + degradado */
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 110px 150px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 190px 70px, var(--amarillo), transparent),
+    radial-gradient(1.5px 1.5px at 260px 210px, #fff, transparent),
+    radial-gradient(2px 2px at 330px 120px, var(--azul), transparent),
+    radial-gradient(1.5px 1.5px at 60px 260px, var(--morado), transparent),
+    linear-gradient(180deg, var(--espacio) 0%, var(--espacio-claro) 100%);
+  background-size: 360px 300px, 360px 300px, 360px 300px,
+                   360px 300px, 360px 300px, 360px 300px, 100% 100%;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Detalles del navegador con la paleta del logo */
+::selection {
+  color: var(--negro);
+  background: var(--amarillo);
+}
+
+html {
+  scrollbar-color: var(--morado) var(--espacio);
+  caret-color: var(--amarillo);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  display: none; /* las líneas separadoras ya no hacen falta */
+}
+
+/* ---------- Cabecera ---------- */
+header {
+  text-align: center;
+  padding: 24px 16px 8px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--amarillo);
+  text-shadow:
+    3px 3px 0 var(--negro),
+    -2px -2px 0 var(--negro),
+    2px -2px 0 var(--negro),
+    -2px 2px 0 var(--negro);
+  letter-spacing: 1px;
+}
+
+.logo-link {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.logo-link:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.logo {
+  width: min(260px, 70vw);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
+}
+
+/* ---------- Menú de navegación ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 12px 18px;
+  background: rgba(11, 11, 18, 0.75);
+  backdrop-filter: blur(6px);
+  border-bottom: 3px solid var(--negro);
+}
+
+.btn,
+nav a {
+  display: inline-block;
+  padding: 10px 22px;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--negro);
+  text-decoration: none;
+  background: var(--azul);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--negro);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Cada botón del menú con un color del logo */
+nav a:nth-child(4n + 2) { background: var(--morado); }
+nav a:nth-child(4n + 3) { background: var(--rojo); }
+nav a:nth-child(4n + 4) { background: var(--amarillo); }
+
+nav a:hover,
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--negro);
+}
+
+nav a:active,
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--negro);
+}
+
+nav a:focus-visible,
+.btn:focus-visible,
+.logo-link:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
+}
+
+/* Página actual */
+nav a[aria-current="page"] {
+  background: var(--blanco);
+  outline: 3px dashed var(--amarillo);
+  outline-offset: 3px;
+}
+
+/* ---------- Contenido principal ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+}
+
+.page-title {
+  margin: 10px 0 24px;
+  text-align: center;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--blanco);
+  text-shadow:
+    4px 4px 0 var(--morado-oscuro),
+    -2px -2px 0 var(--negro),
+    2px -2px 0 var(--negro),
+    -2px 2px 0 var(--negro),
+    2px 2px 0 var(--negro);
+}
+
+.hero {
+  display: block;
+  margin: 0 auto 30px;
+  width: min(600px, 100%);
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+}
+
+/* Paneles de texto (las secciones largas de cada página) */
+.panel {
+  margin: 0 0 28px;
+  padding: 22px 26px;
+  color: var(--texto);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 var(--azul);
+}
+
+.panel:nth-of-type(3n + 2) { box-shadow: 8px 8px 0 var(--morado); }
+.panel:nth-of-type(3n + 3) { box-shadow: 8px 8px 0 var(--rojo); }
+
+.panel h3 {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--morado-oscuro);
+}
+
+/* ==========================================================
+   SERIES (capitulos.html)
+   Cada serie es un televisor de caricatura. Toda la tele es
+   un enlace: al pasar el mouse la pantalla "se enciende".
+   ========================================================== */
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 48px 40px;
+  max-width: 920px;
+  margin: 20px auto 0;
+}
+
+.serie {
+  --color: var(--azul);
+  display: block;
+  color: var(--blanco);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 28px;
+}
+
+.serie:nth-child(2) { --color: var(--morado); }
+.serie:nth-child(3) { --color: var(--rojo); }
+
+.serie:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 8px;
+}
+
+.tele {
+  position: relative;
+  margin: 58px 10px 22px;
+  padding: 18px 18px 14px;
+  background: var(--color);
+  border: var(--borde);
+  border-radius: 36px 36px 28px 28px;
+  box-shadow: 8px 8px 0 var(--negro);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Antenas con bolita amarilla */
+.tele::before,
+.tele::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  width: 16px;
+  height: 58px;
+  margin-left: -8px;
+  background:
+    radial-gradient(circle at 50% 8px, var(--amarillo) 5px, var(--negro) 6px 8px, transparent 8.5px),
+    linear-gradient(var(--negro), var(--negro)) 50% 12px / 4px 100% no-repeat;
+  transform-origin: 50% 100%;
+}
+
+.tele::before { transform: rotate(-30deg); }
+.tele::after  { transform: rotate(26deg); }
+
+.tele-pantalla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 75% 20%, var(--amarillo), transparent),
+    radial-gradient(1.5px 1.5px at 60% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 15% 75%, var(--azul), transparent),
+    radial-gradient(ellipse at 50% 45%, var(--espacio-claro), var(--espacio) 75%);
+  border: var(--borde);
+  border-radius: 28px / 36px;
+  filter: saturate(0.6) brightness(0.75);
+  transition: filter 0.3s ease;
+}
+
+/* Líneas de TV vieja + brillo del vidrio */
+.tele-pantalla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.28), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 4px);
+}
+
+.tele-pantalla img {
+  width: 88%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+}
+
+/* Si algún día tienen una miniatura que llene la pantalla,
+   pongan class="llena" en la imagen */
+.tele-pantalla img.llena {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pegatina encima de la pantalla (p. ej. "mini") */
+.pegatina {
+  position: absolute;
+  top: 14%;
+  right: 8%;
+  z-index: 1;
+  padding: 2px 14px 4px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--negro);
+  background: var(--amarillo);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--negro);
+  transform: rotate(12deg);
+}
+
+.tele-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+/* Rejilla del parlante */
+.tele-parlante {
+  flex: 1;
+  height: 22px;
+  background: repeating-linear-gradient(90deg, var(--negro) 0 4px, transparent 4px 10px);
+  border-radius: 6px;
+  opacity: 0.85;
+}
+
+.tele-perillas {
+  display: flex;
+  gap: 8px;
+}
+
+.tele-perillas span {
+  width: 24px;
+  height: 24px;
+  background: var(--blanco);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  background-image: linear-gradient(var(--negro), var(--negro));
+  background-size: 3px 10px;
+  background-position: 50% 2px;
+  background-repeat: no-repeat;
+  transition: transform 0.3s ease;
+}
+
+.serie h2 {
+  margin: 0 0 2px;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-shadow: 3px 3px 0 var(--negro);
+}
+
+.serie p {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.serie .btn {
+  background: var(--color);
+}
+
+/* Interacción: la tele salta y la pantalla se enciende */
+.serie:hover .tele,
+.serie:focus-visible .tele {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.serie:hover .tele-pantalla,
+.serie:focus-visible .tele-pantalla {
+  filter: none;
+}
+
+.serie:hover .tele-perillas span:first-child {
+  transform: rotate(90deg);
+}
+
+.serie:hover .btn {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--negro);
+}
+
+/* ==========================================================
+   CAPÍTULOS (capitulos_helpies / capitulos_minihelpies)
+   Cada capítulo es un ticket de pedido: "¡Alegría a domicilio!"
+   ========================================================== */
+.tickets {
+  display: grid;
+  gap: 28px;
+  max-width: 860px;
+  margin: 20px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket {
+  --color: var(--azul);
+  --talon: 118px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--talon) 1fr;
+  color: var(--texto);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 18px;
+  box-shadow: 7px 7px 0 var(--color);
+}
+
+.ticket:nth-child(3n + 2) { --color: var(--morado); }
+.ticket:nth-child(3n + 3) { --color: var(--rojo); }
+
+/* Muescas de ticket arriba y abajo, sobre la línea punteada */
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--talon) - 18px);
+  width: 32px;
+  height: 32px;
+  background: var(--espacio);
+  border: var(--borde);
+  border-radius: 50%;
+}
+
+.ticket::before {
+  top: -18px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.ticket::after {
+  bottom: -18px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.ticket-talon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 6px;
+  text-align: center;
+  color: var(--negro);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1.5px, transparent 2px) 0 0 / 12px 12px,
+    var(--color);
+  border-right: 4px dashed var(--negro);
+  border-radius: 14px 0 0 14px;
+}
+
+.ticket-talon small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.ticket-talon strong {
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--blanco);
+  text-shadow:
+    3px 3px 0 var(--negro),
+    -2px -2px 0 var(--negro),
+    2px -2px 0 var(--negro),
+    -2px 2px 0 var(--negro);
+}
+
+.ticket-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px 22px;
+}
+
+/* Miniatura: mientras no haya imagen se ve una pantallita con "play".
+   Para poner una imagen: <div class="ticket-mini"><img src="..." alt="..."></div> */
+.ticket-mini {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 22% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 78% 24%, var(--amarillo), transparent),
+    radial-gradient(1.5px 1.5px at 64% 78%, #fff, transparent),
+    radial-gradient(ellipse at 50% 45%, var(--espacio-claro), var(--espacio) 80%);
+  border: 3px solid var(--negro);
+  border-radius: 12px;
+}
+
+.ticket-mini::before {
+  content: "";
+  width: 46px;
+  height: 46px;
+  background: var(--color);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--negro);
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.ticket-mini::after {
+  content: "";
+  position: absolute;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--negro);
+}
+
+.ticket-mini img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-texto h2 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--negro);
+}
+
+.ticket-texto p {
+  margin: -6px 0 14px;
+  color: #555;
+}
+
+.ticket-texto .btn {
+  padding: 8px 20px;
+  background: var(--color);
+}
+
+.ticket:hover .ticket-mini::before {
+  transform: scale(1.15);
+}
+
+/* Capítulo que todavía no sale: ticket apagado, sin enlace */
+.ticket-pronto {
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--color) 45%, var(--espacio));
+}
+
+.ticket-pronto .ticket-talon {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1.5px, transparent 2px) 0 0 / 12px 12px,
+    color-mix(in srgb, var(--color) 45%, #d9d9e3);
+}
+
+.ticket-pronto .ticket-mini::before,
+.ticket-pronto .ticket-mini::after {
+  opacity: 0.35;
+}
+
+.ticket-pronto:hover .ticket-mini::before {
+  transform: none;
+}
+
+.ticket-pronto h2 {
+  color: #4a4a58;
+}
+
+.proximamente {
+  display: inline-block;
+  padding: 6px 18px;
+  font-weight: 700;
+  color: var(--negro);
+  background: var(--blanco);
+  border: 3px dashed var(--negro);
+  border-radius: 999px;
+  transform: rotate(-2deg);
+}
+
+/* ==========================================================
+   PERSONAJES: fichas que se dan la vuelta
+   - Con mouse: al pasar por encima
+   - Con teclado: al llegar con Tab
+   - En celular: al tocarla (script al final de personajes.html)
+   ========================================================== */
+.personajes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 330px));
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: 44px;
+}
+
+.personaje {
+  --color: var(--azul);
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+.personaje:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 8px;
+}
+
+.personaje-giro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .personaje:hover .personaje-giro {
+    transform: rotateY(180deg);
+  }
+}
+
+.personaje:focus-visible .personaje-giro,
+.personaje.volteada .personaje-giro {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: var(--borde);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--negro);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Frente: el personaje sobre puntitos de su color */
+.frente {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.32) 2px, transparent 2.5px) 0 0 / 16px 16px,
+    var(--color);
+}
+
+.frente img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 16px 12px 0;
+  object-fit: contain;
+  filter: drop-shadow(5px 5px 0 rgba(11, 11, 18, 0.3));
+}
+
+.nombre {
+  align-self: center;
+  margin: 4px 0 20px;
+  padding: 2px 24px 4px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--negro);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--negro);
+  transform: rotate(-3deg);
+}
+
+/* Botoncito que avisa que la ficha se voltea */
+.girar-pista {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--negro);
+  background: var(--amarillo);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+}
+
+.girar-pista svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.personaje:hover .girar-pista svg {
+  transform: rotate(180deg);
+}
+
+/* Reverso: la ficha del personaje */
+.reverso {
+  padding: 16px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.32) 2px, transparent 2.5px) 0 0 / 16px 16px,
+    var(--color);
+  transform: rotateY(180deg);
+}
+
+.ficha {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+  padding: 18px 20px;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 3px solid var(--negro);
+  border-radius: 16px;
+}
+
+.ficha-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+/* Ícono redondo del personaje (icono-reggie.webp, etc.) */
+.avatar {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  background: var(--color);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ficha h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--negro);
+}
+
+.ficha > p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ficha dl {
+  display: grid;
+  gap: 8px;
+  margin: auto 0 0;
+}
+
+.ficha dl div {
+  padding: 6px 12px 8px;
+  background: color-mix(in srgb, var(--color) 22%, white);
+  border-radius: 10px;
+}
+
+.ficha dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--negro);
+}
+
+/* ==========================================================
+   PÁGINA DE UN CAPÍTULO (helpies-piloto.html, etc.)
+   El video va dentro de una tele grande.
+   ========================================================== */
+.episodio {
+  max-width: 900px;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 6px;
+  font-weight: 600;
+  color: var(--blanco);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 999px;
+}
+
+.volver svg {
+  width: 20px;
+  height: 20px;
+}
+
+.volver:hover {
+  color: var(--amarillo);
+}
+
+.volver:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
+}
+
+.tele-grande {
+  margin: 58px 0 36px;
+  padding: 22px 22px 16px;
+}
+
+/* La pantalla del video siempre está "encendida" */
+.tele-pantalla-video {
+  aspect-ratio: 16 / 9;
+  filter: none;
+}
+
+.tele-pantalla-video iframe,
+.tele-pantalla-video video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pantalla-aviso {
+  max-width: 26ch;
+  margin: 0;
+  padding: 0 16px;
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--blanco);
+}
+
+.episodio-nav {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+}
+
+.episodio-nav .btn {
+  background: var(--color);
+}
+
+.episodio-nav .btn:last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+/* ==========================================================
+   REDES SOCIALES: cada red es una pegatina pegada chueca.
+   Al pasar el mouse se "despega": se endereza y se levanta.
+   ========================================================== */
+.redes-intro {
+  max-width: 52ch;
+  text-wrap: balance;
+  margin: -8px auto 40px;
+  font-size: 1.15rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.redes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.red {
+  --color: var(--azul);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 26px 22px;
+  color: var(--texto);
+  text-decoration: none;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 28px;
+  box-shadow: 8px 8px 0 var(--color);
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.redes li:nth-child(even) .red {
+  transform: rotate(2.5deg);
+}
+
+/* Cinta adhesiva arriba de la pegatina */
+.red::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 92px;
+  height: 28px;
+  margin-left: -46px;
+  background: color-mix(in srgb, var(--amarillo) 75%, transparent);
+  border: 2px solid rgba(11, 11, 18, 0.35);
+  border-radius: 4px;
+  transform: rotate(4deg);
+}
+
+.redes li .red:hover,
+.redes li .red:focus-visible {
+  transform: rotate(0) translateY(-8px);
+  box-shadow: 12px 14px 0 var(--color);
+}
+
+.red:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 6px;
+}
+
+.red-icono {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  color: var(--blanco);
+  border: var(--borde);
+  border-radius: 22px;
+  box-shadow: 3px 3px 0 var(--negro);
+}
+
+.red-icono svg {
+  width: 44px;
+  height: 44px;
+}
+
+.red-icono-instagram {
+  background: linear-gradient(45deg, #feda75 0%, #fa7e1e 30%, #d62976 60%, #962fbf 85%, #4f5bd5 100%);
+}
+
+.red-icono-spotify {
+  color: var(--negro);
+  background: #1ed760;
+  border-radius: 50%;
+}
+
+.red-texto {
+  display: grid;
+  line-height: 1.25;
+}
+
+.red-texto strong {
+  font-size: 1.7rem;
+  color: var(--negro);
+}
+
+.red-texto span {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.red-ir {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 8px 20px;
+  font-weight: 700;
+  color: var(--negro);
+  background: var(--color);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--negro);
+}
+
+/* ==========================================================
+   MATERIAL EXTRA: cómics
+   Cada tira es una hoja grande para leer cómodo, con su título
+   pegado como etiqueta. Al hacer clic se abre el original.
+   ========================================================== */
+.seccion-titulo {
+  margin: 0 0 4px;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  text-align: center;
+  color: var(--amarillo);
+  text-shadow: 3px 3px 0 var(--negro);
+}
+
+.seccion-intro {
+  margin: 0 auto 44px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.comics {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Filas de a 2: los cómics nuevos se acomodan solos abajo */
+.comics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+}
+
+.comic {
+  --color: var(--morado);
+  position: relative;
+  margin: 0;
+}
+
+.comic:nth-of-type(3n + 2) { --color: var(--azul); }
+.comic:nth-of-type(3n + 3) { --color: var(--rojo); }
+
+.comic-titulo {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 0 -18px 18px;
+  padding: 2px 22px 4px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--negro);
+  background: var(--color);
+  border: var(--borde);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--negro);
+  transform: rotate(-2deg);
+}
+
+.comic-hoja {
+  display: block;
+  overflow: hidden;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 18px;
+  box-shadow: 10px 10px 0 var(--color);
+  cursor: zoom-in;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.comic-hoja img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.comic-hoja:hover {
+  transform: translateY(-4px);
+  box-shadow: 14px 14px 0 var(--color);
+}
+
+.comic-hoja:focus-visible,
+.comic-grande:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 6px;
+}
+
+.comic-grande {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--blanco);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.comic-grande:hover {
+  color: var(--amarillo);
+}
+
+/* En pantallas medianas un cómic por fila, para que se lea bien */
+@media (max-width: 760px) {
+  .comics-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- Visor de cómics (material_extra.html) ---------- */
+.visor {
+  width: min(96vw, 1000px);
+  max-width: none;
+  max-height: 96vh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--negro);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 22px;
+  box-shadow: 10px 10px 0 var(--morado);
+}
+
+.visor[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.visor::backdrop {
+  background: rgba(11, 11, 18, 0.82);
+}
+
+.visor-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  border-bottom: var(--borde);
+}
+
+.visor-titulo {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.visor-cerrar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--negro);
+  background: var(--amarillo);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--negro);
+  cursor: pointer;
+}
+
+.visor-cerrar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.visor-cerrar:focus-visible {
+  outline: 3px solid var(--morado-oscuro);
+  outline-offset: 3px;
+}
+
+.visor-lienzo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  background: #efeff5;
+}
+
+/* Normal: el cómic cabe entero en la pantalla */
+.visor-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(96vh - 120px);
+  cursor: zoom-in;
+}
+
+/* Con zoom: el ancho lo pone el script, se recorre con scroll */
+.visor.con-zoom .visor-lienzo {
+  display: block;
+}
+
+.visor.con-zoom .visor-img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-in;
+}
+
+/* Controles de zoom */
+.visor-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+  padding: 10px 14px;
+  border-top: var(--borde);
+}
+
+.zoom-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--negro);
+  background: var(--azul);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--negro);
+  cursor: pointer;
+}
+
+.zoom-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.zoom-btn:active,
+.zoom-ajustar:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--negro);
+}
+
+.zoom-rango {
+  width: min(260px, 40vw);
+  accent-color: var(--morado-oscuro);
+  cursor: pointer;
+}
+
+.zoom-valor {
+  min-width: 4.5ch;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.zoom-ajustar {
+  padding: 6px 16px;
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--negro);
+  background: var(--amarillo);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--negro);
+  cursor: pointer;
+}
+
+.zoom-btn:focus-visible,
+.zoom-ajustar:focus-visible,
+.zoom-rango:focus-visible {
+  outline: 3px solid var(--morado-oscuro);
+  outline-offset: 3px;
+}
+
+/* Sección de la administración en Personajes */
+.administracion {
+  margin-top: 64px;
+}
+
+.administracion .seccion-titulo {
+  margin-bottom: 28px;
+}
+
+/* En la ficha amarilla el botón de girar va en blanco para que se note */
+.personaje[style*="amarillo"] .girar-pista {
+  background: var(--blanco);
+}
+
+/* Recorte de la carita cuando no hay ícono propio */
+.avatar-recorte img {
+  object-fit: contain;
+  transform: scale(1.7) translateY(18%);
+}
+
+/* ---------- Pie de página ---------- */
+footer {
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--blanco);
+  background: rgba(11, 11, 18, 0.8);
+  border-top: 3px solid var(--negro);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Menos movimiento si el usuario lo pidió ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .personaje-giro,
+  .tele,
+  .tele-pantalla,
+  .tele-perillas span,
+  .red,
+  .comic-hoja,
+  .ticket-mini::before {
+    transition: none;
+  }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 600px) {
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .ticket {
+    --talon: 84px;
+  }
+
+  .ticket-talon strong {
+    font-size: 2.6rem;
+  }
+
+  .ticket-cuerpo {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .personaje {
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}

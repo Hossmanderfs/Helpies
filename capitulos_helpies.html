@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpíes - Capítulos de Helpies</title>
+
+  <!-- Fuente (si no carga, se usa una de respaldo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Estilos de toda la web -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo-link" href="index.html" aria-label="Ir a Sobre Helpies">
+      <img class="logo" src="helpies-logo.png" alt="Logotipo colorido de THE HELPies: una estrella amarilla, dos gatos y un murciélago rodean el nombre; debajo aparece el texto ¡ALEGRÍA A DOMICILIO!.">
+    </a>
+  </header>
+
+  <nav aria-label="Menú principal">
+    <a href="index.html">Sobre Helpies</a>
+    <a href="personajes.html">Personajes</a>
+    <a href="capitulos.html" aria-current="page">Capítulos</a>
+    <a href="material_extra.html">Material Extra</a>
+    <a href="redes_sociales.html" >Redes sociales</a>
+  </nav>
+
+  <main>
+    <h1 class="page-title">Helpíes - Capítulos</h1>
+
+    <!-- Cada capítulo es un ticket de pedido ("¡Alegría a domicilio!") -->
+    <ol class="tickets" aria-label="Lista de capítulos">
+
+      <li class="ticket">
+        <div class="ticket-talon">
+          <small>Pedido nº</small>
+          <strong>0</strong>
+        </div>
+        <div class="ticket-cuerpo">
+          <!-- Para poner miniatura: <div class="ticket-mini"><img src="archivo.png" alt="Escena del capítulo piloto"></div> -->
+          <div class="ticket-mini" aria-hidden="true"></div>
+          <div class="ticket-texto">
+            <h2>Capítulo piloto</h2>
+            <a class="btn" href="helpies-piloto.html">Ver capítulo</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="ticket ticket-pronto">
+        <div class="ticket-talon">
+          <small>Pedido nº</small>
+          <strong>1</strong>
+        </div>
+        <div class="ticket-cuerpo">
+          <!-- Para poner miniatura: <div class="ticket-mini"><img src="archivo.png" alt="Escena del capítulo 1"></div> -->
+          <div class="ticket-mini" aria-hidden="true"></div>
+          <div class="ticket-texto">
+            <h2>Capítulo 1</h2>
+            <span class="proximamente">Próximamente</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="ticket ticket-pronto">
+        <div class="ticket-talon">
+          <small>Pedido nº</small>
+          <strong>2</strong>
+        </div>
+        <div class="ticket-cuerpo">
+          <!-- Para poner miniatura: <div class="ticket-mini"><img src="archivo.png" alt="Escena del capítulo 2"></div> -->
+          <div class="ticket-mini" aria-hidden="true"></div>
+          <div class="ticket-texto">
+            <h2>Capítulo 2</h2>
+            <span class="proximamente">Próximamente</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Helpíes Todos los derechos reservados. Bakedbear Productions</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpíes - Redes sociales y créditos</title>
+
+  <!-- Fuente (si no carga, se usa una de respaldo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Estilos de toda la web -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo-link" href="index.html" aria-label="Ir a Sobre Helpies">
+      <img class="logo" src="helpies-logo.png" alt="Logotipo colorido de THE HELPies: una estrella amarilla, dos gatos y un murciélago rodean el nombre; debajo aparece el texto ¡ALEGRÍA A DOMICILIO!.">
+    </a>
+  </header>
+
+  <nav aria-label="Menú principal">
+    <a href="index.html">Sobre Helpies</a>
+    <a href="personajes.html">Personajes</a>
+    <a href="capitulos.html">Capítulos</a>
+    <a href="material_extra.html" >Material Extra</a>
+    <a href="redes_sociales.html" aria-current="page">Redes sociales</a>
+  </nav>
+
+  <main>
+    <h1 class="page-title">Redes sociales</h1>
+    <p class="redes-intro">Síguenos para enterarte de todo lo nuevo de los Helpies.</p>
+
+    <!-- Cada red es una pegatina. Para añadir otra, copia un <li> completo
+         y cambia el enlace, el color (--color) y el ícono. -->
+    <ul class="redes">
+
+      <li>
+        <a class="red" href="https://www.instagram.com/smileconpan/" target="_blank" rel="noopener" style="--color: var(--rojo)">
+          <span class="red-icono red-icono-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="red-texto">
+            <strong>Instagram</strong>
+            <span>@smileconpan</span>
+          </span>
+          <span class="red-ir">Abrir Instagram</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="red" href="https://open.spotify.com/user/31w4obk6oexf4bcllfsodlthaowy" target="_blank" rel="noopener" style="--color: var(--azul)">
+          <span class="red-icono red-icono-spotify" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M6 9.2c4-1.3 8.6-1 12.2 1"/>
+              <path d="M7 12.6c3.2-.9 6.9-.6 9.7 1"/>
+              <path d="M8 15.8c2.4-.6 5-.4 7.1.8"/>
+            </svg>
+          </span>
+          <span class="red-texto">
+            <strong>Spotify</strong>
+            <span>Nuestro perfil</span>
+          </span>
+          <span class="red-ir">Abrir Spotify</span>
+        </a>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Helpíes Todos los derechos reservados. Bakedbear Productions</p>
+  </footer>
+
+</body>
+</html>

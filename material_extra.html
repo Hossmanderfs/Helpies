@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpíes - Material Extra</title>
+
+  <!-- Fuente (si no carga, se usa una de respaldo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Estilos de toda la web -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo-link" href="index.html" aria-label="Ir a Sobre Helpies">
+      <img class="logo" src="helpies-logo.png" alt="Logotipo colorido de THE HELPies: una estrella amarilla, dos gatos y un murciélago rodean el nombre; debajo aparece el texto ¡ALEGRÍA A DOMICILIO!.">
+    </a>
+  </header>
+
+  <nav aria-label="Menú principal">
+    <a href="index.html">Sobre Helpies</a>
+    <a href="personajes.html">Personajes</a>
+    <a href="capitulos.html">Capítulos</a>
+    <a href="material_extra.html" aria-current="page">Material Extra</a>
+    <a href="redes_sociales.html" >Redes sociales</a>
+  </nav>
+
+  <main>
+    <h1 class="page-title">Material Extra</h1>
+
+    <section class="comics" aria-labelledby="titulo-comics">
+      <h2 id="titulo-comics" class="seccion-titulo">Cómics</h2>
+      <p class="seccion-intro">Tiras cortas del día a día de los Helpies.</p>
+
+      <!-- Para añadir un cómic: guarda una copia liviana en Comics/web/
+           (unos 1400 px de ancho), copia un <article class="comic"> completo
+           y cambia el título, la imagen, el enlace al original y el alt.
+           data-grande es la versión grande que se abre en el visor. -->
+      <div class="comics-grid">
+
+      <article class="comic">
+        <h3 class="comic-titulo">La licuadora nueva</h3>
+        <a class="comic-hoja" href="Comics/1000060874_1.png" data-grande="Comics/web/licuadora-nueva-grande.webp" target="_blank" rel="noopener">
+          <img src="Comics/web/licuadora-nueva.webp" width="600" height="500" loading="lazy">
+        </a>
+      </article>
+
+      <article class="comic">
+        <h3 class="comic-titulo">Rei y la sonrisa</h3>
+        <a class="comic-hoja" href="Comics/1000056850_1.png" data-grande="Comics/web/rei-sonrisa-grande.webp" target="_blank" rel="noopener">
+          <img src="Comics/web/rei-sonrisa.webp" width="600" height="500" loading="lazy">
+        </a>
+      </article>
+
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Helpíes Todos los derechos reservados. /Bakedbear Productions</p>
+  </footer>
+
+  <!-- Visor de cómics: se abre al tocar un cómic. Abajo están los controles de zoom. -->
+  <dialog class="visor" aria-label="Cómic en grande">
+    <div class="visor-barra">
+      <p class="visor-titulo"></p>
+      <button class="visor-cerrar" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="visor-lienzo">
+      <img class="visor-img" src="" alt="">
+    </div>
+    <div class="visor-zoom">
+      <button class="zoom-btn" type="button" data-zoom="menos" aria-label="Alejar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>
+      </button>
+      <input class="zoom-rango" type="range" min="100" max="300" step="1" value="100" aria-label="Nivel de zoom">
+      <button class="zoom-btn" type="button" data-zoom="mas" aria-label="Acercar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg>
+      </button>
+      <output class="zoom-valor">100%</output>
+      <button class="zoom-ajustar" type="button">Ver completo</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var visor = document.querySelector('.visor');
+      if (!visor || !visor.showModal) return; // navegador viejo: el enlace abre el original
+      var img = visor.querySelector('.visor-img');
+      var lienzo = visor.querySelector('.visor-lienzo');
+      var titulo = visor.querySelector('.visor-titulo');
+      var rango = visor.querySelector('.zoom-rango');
+      var valor = visor.querySelector('.zoom-valor');
+      var zoom = 1;
+      var base = 0; // ancho del cómic cuando cabe entero
+
+      function medirBase() {
+        visor.classList.remove('con-zoom');
+        img.style.width = '';
+        base = img.getBoundingClientRect().width;
+      }
+
+      // z: 1 = cabe entero, 3 = triple. (cx, cy): punto del cómic que queda al centro
+      function aplicarZoom(z, cx, cy) {
+        z = Math.min(3, Math.max(1, Math.round(z * 100) / 100));
+        if (cx === undefined) {
+          cx = (lienzo.scrollLeft + lienzo.clientWidth / 2) / (img.offsetWidth || 1);
+          cy = (lienzo.scrollTop + lienzo.clientHeight / 2) / (img.offsetHeight || 1);
+        }
+        if (zoom === 1 || !base) medirBase();
+        zoom = z;
+        if (z === 1) {
+          visor.classList.remove('con-zoom');
+          img.style.width = '';
+        } else {
+          visor.classList.add('con-zoom');
+          img.style.width = (base * z) + 'px';
+          lienzo.scrollLeft = cx * img.offsetWidth - lienzo.clientWidth / 2;
+          lienzo.scrollTop = cy * img.offsetHeight - lienzo.clientHeight / 2;
+        }
+        rango.value = Math.round(z * 100);
+        valor.textContent = Math.round(z * 100) + '%';
+      }
+
+      document.querySelectorAll('.comic-hoja').forEach(function (hoja) {
+        hoja.addEventListener('click', function (e) {
+          e.preventDefault();
+          var miniatura = hoja.querySelector('img');
+          img.src = hoja.dataset.grande || hoja.href;
+          img.alt = miniatura ? miniatura.alt : '';
+          titulo.textContent = hoja.closest('.comic').querySelector('.comic-titulo').textContent;
+          zoom = 1; base = 0;
+          aplicarZoom(1);
+          visor.showModal();
+        });
+      });
+
+      img.addEventListener('load', function () { if (zoom === 1) medirBase(); });
+
+      // Tocar el cómic acerca en ese punto; al máximo, vuelve a verse completo
+      img.addEventListener('click', function (e) {
+        var caja = img.getBoundingClientRect();
+        var x = (e.clientX - caja.left) / caja.width;
+        var y = (e.clientY - caja.top) / caja.height;
+        aplicarZoom(zoom >= 3 ? 1 : zoom + 0.5, x, y);
+      });
+
+      visor.querySelector('[data-zoom="mas"]').addEventListener('click', function () { aplicarZoom(zoom + 0.25); });
+      visor.querySelector('[data-zoom="menos"]').addEventListener('click', function () { aplicarZoom(zoom - 0.25); });
+      visor.querySelector('.zoom-ajustar').addEventListener('click', function () { aplicarZoom(1); });
+      rango.addEventListener('input', function () { aplicarZoom(rango.value / 100); });
+
+      // Atajos de teclado: + y - para el zoom, 0 para ver completo
+      visor.addEventListener('keydown', function (e) {
+        if (e.target === rango) return;
+        if (e.key === '+' || e.key === '=') { aplicarZoom(zoom + 0.25); e.preventDefault(); }
+        if (e.key === '-') { aplicarZoom(zoom - 0.25); e.preventDefault(); }
+        if (e.key === '0') { aplicarZoom(1); e.preventDefault(); }
+      });
+
+      visor.querySelector('.visor-cerrar').addEventListener('click', function () { visor.close(); });
+      visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+    })();
+  </script>
+
+</body>
+</html>
