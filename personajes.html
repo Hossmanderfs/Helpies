@@ -35,8 +35,9 @@
   <main>
     <h1 class="page-title">Los Helpies</h1>
 
-    <!-- Fichas que se dan la vuelta. Para cambiar el texto de la
-         parte de atrás, editen el <p> y las filas <dt>/<dd> de cada una. -->
+    <!-- Fichas con tres caras: dibujo -> ficha -> reparto.
+         Ficha: editen el <p> y las filas <dt>/<dd> de la parte de atrás.
+         Reparto: está al final de cada ficha, en "panel-guardado". -->
     <section class="personajes-grid" aria-label="Lista de personajes">
 
       <!-- ===== Reggie ===== -->
@@ -44,11 +45,15 @@
         <div class="personaje-giro">
 
           <div class="cara frente">
-            <span class="girar-pista" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
-            </span>
-            <img src="Reggie.png" alt="Dibujo de Reggie">
-            <p class="nombre">Reggie</p>
+            <div class="panel-dibujo">
+              <span class="girar-pista" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
+              </span>
+              <p class="nombre">Reggie</p>
+              <img src="Reggie.png" alt="Dibujo de Reggie">
+              <!-- Raza: cambien "Por escribir" -->
+              <p class="raza"><span class="raza-etiqueta">Raza</span> <span class="raza-valor">Humano</span></p>
+            </div>
           </div>
 
           <div class="cara reverso">
@@ -72,6 +77,28 @@
           </div>
 
         </div>
+        <!-- Tercera cara: reparto. Cambien "Por anunciar" por el nombre. -->
+        <div class="panel-guardado" hidden>
+          <div class="ficha ficha-reparto">
+            <div class="ficha-cabecera">
+              <div class="avatar"><img src="icono-reggie.webp" alt=""></div>
+              <div>
+                <p class="ficha-subtitulo">Reparto</p>
+                <h2>Reggie</h2>
+              </div>
+            </div>
+            <dl class="reparto">
+              <div>
+                <dt>Actor</dt>
+                <dd>Juan Pablo Ortiz</dd>
+              </div>
+              <div>
+                <dt>Voz (doblaje)</dt>
+                <dd>Juan Pablo Ortiz</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </article>
 
       <!-- ===== Rei ===== -->
@@ -79,11 +106,15 @@
         <div class="personaje-giro">
 
           <div class="cara frente">
-            <span class="girar-pista" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
-            </span>
-            <img src="Rei.png" alt="Dibujo de Rei">
-            <p class="nombre">Rei</p>
+            <div class="panel-dibujo">
+              <span class="girar-pista" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
+              </span>
+              <p class="nombre">Rei</p>
+              <img src="Rei.png" alt="Dibujo de Rei">
+              <!-- Raza: cambien "Por escribir" -->
+              <p class="raza"><span class="raza-etiqueta">Raza</span> <span class="raza-valor">Humano</span></p>
+            </div>
           </div>
 
           <div class="cara reverso">
@@ -107,6 +138,28 @@
           </div>
 
         </div>
+        <!-- Tercera cara: reparto. Cambien "Por anunciar" por el nombre. -->
+        <div class="panel-guardado" hidden>
+          <div class="ficha ficha-reparto">
+            <div class="ficha-cabecera">
+              <div class="avatar"><img src="icono-rei.webp" alt=""></div>
+              <div>
+                <p class="ficha-subtitulo">Reparto</p>
+                <h2>Rei</h2>
+              </div>
+            </div>
+            <dl class="reparto">
+              <div>
+                <dt>Actor</dt>
+                <dd>Alejandro Velasquez</dd>
+              </div>
+              <div>
+                <dt>Voz (doblaje)</dt>
+                <dd>Luis Farrera</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </article>
 
       <!-- ===== Jane ===== -->
@@ -114,11 +167,15 @@
         <div class="personaje-giro">
 
           <div class="cara frente">
-            <span class="girar-pista" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
-            </span>
-            <img src="Jane.png" alt="Dibujo de Jane">
-            <p class="nombre">Jane</p>
+            <div class="panel-dibujo">
+              <span class="girar-pista" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
+              </span>
+              <p class="nombre">Jane</p>
+              <img src="Jane.png" alt="Dibujo de Jane">
+              <!-- Raza: cambien "Por escribir" -->
+              <p class="raza"><span class="raza-etiqueta">Raza</span> <span class="raza-valor">Vampiresa</span></p>
+            </div>
           </div>
 
           <div class="cara reverso">
@@ -142,6 +199,28 @@
           </div>
 
         </div>
+        <!-- Tercera cara: reparto. Cambien "Por anunciar" por el nombre. -->
+        <div class="panel-guardado" hidden>
+          <div class="ficha ficha-reparto">
+            <div class="ficha-cabecera">
+              <div class="avatar"><img src="icono-jane.webp" alt=""></div>
+              <div>
+                <p class="ficha-subtitulo">Reparto</p>
+                <h2>Jane</h2>
+              </div>
+            </div>
+            <dl class="reparto">
+              <div>
+                <dt>Actriz</dt>
+                <dd>Camila Ardila</dd>
+              </div>
+              <div>
+                <dt>Voz (doblaje)</dt>
+                <dd>Luisanny Rodríguez</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </article>
     </section>
 
@@ -155,11 +234,15 @@
           <div class="personaje-giro">
 
             <div class="cara frente">
-              <span class="girar-pista" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
-              </span>
-              <img src="Julieth.png" alt="Dibujo de Julieth">
-              <p class="nombre">Julieth</p>
+              <div class="panel-dibujo">
+                <span class="girar-pista" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>
+                </span>
+                <p class="nombre">Julieth</p>
+                <img src="Julieth.png" alt="Dibujo de Julieth">
+                <!-- Raza: cambien "Por escribir" -->
+                <p class="raza"><span class="raza-etiqueta">Raza</span> <span class="raza-valor">Semihumana</span></p>
+              </div>
             </div>
 
             <div class="cara reverso">
@@ -170,20 +253,42 @@
                   <h2>Julieth</h2>
                 </div>
                 <!-- TEXTO PENDIENTE: cambien este párrafo y llenen las dos filas -->
-                <p>Parte de la administración de SMILE.</p>
+                <p>Julieth es la secretaria de SMILE, le da los casos a los Helpies y se lleva bien con Reggie, Rei, y especialmente con Jane, es muy agradable al conocerla, pero puede resultar algo intimidante desde lejos.</p>
                 <dl>
                   <div>
                     <dt>Dato curioso</dt>
-                    <dd>Por escribir</dd>
+                    <dd>Odia el queso y piensa que es racista que la relacionen con eso</dd>
                   </div>
                   <div>
                     <dt>Algo que le encanta</dt>
-                    <dd>Por escribir</dd>
+                    <dd>Fumar cigarrillo</dd>
                   </div>
                 </dl>
               </div>
             </div>
 
+          </div>
+          <!-- Tercera cara: reparto. Cambien "Por anunciar" por el nombre. -->
+          <div class="panel-guardado" hidden>
+            <div class="ficha ficha-reparto">
+              <div class="ficha-cabecera">
+                <div class="avatar avatar-recorte"><img src="Julieth.png" alt=""></div>
+                <div>
+                  <p class="ficha-subtitulo">Reparto</p>
+                  <h2>Julieth</h2>
+                </div>
+              </div>
+              <dl class="reparto">
+                <div>
+                  <dt>Actriz</dt>
+                  <dd>Valery Sanchez</dd>
+                </div>
+                <div>
+                  <dt>Voz (doblaje)</dt>
+                  <dd>Evelyn Acosta</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </article>
 
@@ -195,15 +300,63 @@
     <p>&copy; 2026 Helpíes Todos los derechos reservados. Bakedbear Productions</p>
   </footer>
 
-  <!-- En pantallas táctiles no hay "mouse encima": tocar la ficha la voltea -->
+  <!-- Fichas de tres caras: dibujo, ficha y reparto.
+       Con mouse: pasar encima muestra la ficha y un clic alterna ficha / reparto.
+       En celular o con teclado (Enter): cada toque pasa a la siguiente cara. -->
   <script>
-    if (window.matchMedia('(hover: none)').matches) {
-      document.querySelectorAll('.personaje').forEach(function (ficha) {
-        ficha.addEventListener('click', function () {
-          ficha.classList.toggle('volteada');
+    (function () {
+      document.documentElement.classList.add('fichas-js');
+      var conMouse = window.matchMedia('(hover: hover)').matches;
+
+      document.querySelectorAll('.personaje').forEach(function (tarjeta) {
+        var giro = tarjeta.querySelector('.personaje-giro');
+        var caras = [tarjeta.querySelector('.frente'), tarjeta.querySelector('.reverso')];
+        var guardado = tarjeta.querySelector('.panel-guardado');
+        var paneles = [
+          tarjeta.querySelector('.panel-dibujo'),
+          tarjeta.querySelector('.reverso .ficha'),
+          guardado.querySelector('.ficha-reparto')
+        ];
+
+        // Avisos al pie de la ficha y del reparto
+        function aviso(panel, texto) {
+          var p = document.createElement('p');
+          p.className = 'ficha-pista';
+          p.textContent = texto;
+          panel.appendChild(p);
+        }
+        aviso(paneles[1], conMouse ? 'Haz clic para ver el reparto' : 'Toca para ver el reparto');
+        aviso(paneles[2], conMouse ? 'Haz clic para volver a la ficha' : 'Toca para volver al dibujo');
+
+        var estado = 0;   // 0 dibujo, 1 ficha, 2 reparto
+        var vueltas = 0;  // medias vueltas dadas
+
+        function ir(nuevo) {
+          if (nuevo === estado) return;
+          var oculta = caras[(vueltas + 1) % 2];
+          // lo que estaba en la cara oculta vuelve a guardarse
+          while (oculta.firstChild) guardado.appendChild(oculta.firstChild);
+          oculta.appendChild(paneles[nuevo]);
+          vueltas++;
+          estado = nuevo;
+          giro.style.transform = 'rotateY(' + (vueltas * 180) + 'deg)';
+        }
+
+        if (conMouse) {
+          tarjeta.addEventListener('mouseenter', function () { if (estado === 0) ir(1); });
+          tarjeta.addEventListener('mouseleave', function () { ir(0); });
+          tarjeta.addEventListener('click', function () { ir(estado === 1 ? 2 : 1); });
+        } else {
+          tarjeta.addEventListener('click', function () { ir((estado + 1) % 3); });
+        }
+        tarjeta.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            ir((estado + 1) % 3);
+          }
         });
       });
-    }
+    })();
   </script>
 
 </body>

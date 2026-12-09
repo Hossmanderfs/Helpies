@@ -9,6 +9,8 @@
   --morado-oscuro: #8a5cf0;
   --rojo: #ff4040;
   --amarillo: #f9c74f;
+  --naranja: #ffa62b;   /* Instagram: amarillo anaranjado */
+  --verde: #1ed760;     /* Spotify */
   --negro: #0b0b12;
   --espacio: #14113a;
   --espacio-claro: #231d5c;
@@ -30,17 +32,8 @@ body {
   line-height: 1.6;
   color: var(--blanco);
   background-color: var(--espacio);
-  /* Fondo estrellado: varias capas de puntos + degradado */
-  background-image:
-    radial-gradient(2px 2px at 30px 40px, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 110px 150px, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 190px 70px, var(--amarillo), transparent),
-    radial-gradient(1.5px 1.5px at 260px 210px, #fff, transparent),
-    radial-gradient(2px 2px at 330px 120px, var(--azul), transparent),
-    radial-gradient(1.5px 1.5px at 60px 260px, var(--morado), transparent),
-    linear-gradient(180deg, var(--espacio) 0%, var(--espacio-claro) 100%);
-  background-size: 360px 300px, 360px 300px, 360px 300px,
-                   360px 300px, 360px 300px, 360px 300px, 100% 100%;
+  /* Cielo de fondo; las estrellas que se mueven están en body::before y body::after */
+  background-image: linear-gradient(180deg, var(--espacio) 0%, var(--espacio-claro) 100%);
   background-attachment: fixed;
   min-height: 100vh;
   display: flex;
@@ -60,6 +53,75 @@ html {
 
 h1, h2, h3 {
   text-wrap: balance;
+}
+
+/* ---------- Cielo estrellado en movimiento ----------
+   Dos capas de estrellas que se deslizan despacio en diagonal.
+   La de atrás (pequeñas) va lenta y la de adelante (grandes) un poco
+   más rápido, para dar profundidad. Cada capa es un mosaico que se
+   repite, así que el movimiento nunca "salta". */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Capa de atrás: estrellas pequeñas (mosaico de 360 x 300) */
+body::before {
+  width: calc(100% + 360px);
+  height: calc(100% + 300px);
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 110px 150px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 190px 70px, var(--amarillo), transparent),
+    radial-gradient(1.5px 1.5px at 260px 210px, #fff, transparent),
+    radial-gradient(2px 2px at 330px 120px, var(--azul), transparent),
+    radial-gradient(1.5px 1.5px at 60px 260px, var(--morado), transparent);
+  background-size: 360px 300px;
+  animation: cielo-atras 20s linear infinite;
+}
+
+/* Capa de adelante: menos estrellas, más grandes y con brillo (mosaico de 520 x 440) */
+body::after {
+  width: calc(100% + 520px);
+  height: calc(100% + 440px);
+  background-image:
+    radial-gradient(3px 3px at 80px 90px, #fff, transparent),
+    radial-gradient(3.5px 3.5px at 300px 40px, var(--amarillo), transparent),
+    radial-gradient(2.5px 2.5px at 430px 260px, #fff, transparent),
+    radial-gradient(3px 3px at 170px 360px, var(--azul), transparent),
+    radial-gradient(2.5px 2.5px at 470px 400px, var(--morado), transparent);
+  background-size: 520px 440px;
+  animation:
+    cielo-adelante 8s linear infinite,
+    titilar 4s ease-in-out infinite alternate;
+}
+
+@keyframes cielo-atras {
+  to { transform: translate3d(-360px, -300px, 0); }
+}
+
+@keyframes cielo-adelante {
+  to { transform: translate3d(-520px, -440px, 0); }
+}
+
+@keyframes titilar {
+  from { opacity: 1; }
+  to   { opacity: 0.45; }
+}
+
+/* Quien pidió menos movimiento ve el cielo quieto */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
 }
 
 img {
@@ -603,10 +665,10 @@ main {
 }
 
 /* ==========================================================
-   PERSONAJES: fichas que se dan la vuelta
-   - Con mouse: al pasar por encima
-   - Con teclado: al llegar con Tab
-   - En celular: al tocarla (script al final de personajes.html)
+   PERSONAJES: fichas de tres caras (dibujo, ficha y reparto)
+   - Con mouse: al pasar por encima sale la ficha; clic = reparto
+   - En celular o con Enter: cada toque pasa a la siguiente cara
+   (script al final de personajes.html)
    ========================================================== */
 .personajes-grid {
   display: grid;
@@ -618,7 +680,7 @@ main {
 
 .personaje {
   --color: var(--azul);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 5 / 8;
   perspective: 1200px;
   border-radius: 24px;
   cursor: pointer;
@@ -637,15 +699,16 @@ main {
   transition: transform 0.7s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 
+/* Sin JavaScript: pasar el mouse voltea a la ficha. Con JavaScript,
+   el script controla el giro y las tres caras. */
 @media (hover: hover) {
-  .personaje:hover .personaje-giro {
+  html:not(.fichas-js) .personaje:hover .personaje-giro {
     transform: rotateY(180deg);
   }
 }
 
-.personaje:focus-visible .personaje-giro,
-.personaje.volteada .personaje-giro {
-  transform: rotateY(180deg);
+.panel-guardado {
+  display: none;
 }
 
 .cara {
@@ -655,20 +718,22 @@ main {
   border: var(--borde);
   border-radius: 24px;
   box-shadow: 8px 8px 0 var(--negro);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* Frente: el personaje sobre puntitos de su color */
-.frente {
-  display: flex;
-  flex-direction: column;
   background:
     radial-gradient(circle, rgba(255, 255, 255, 0.32) 2px, transparent 2.5px) 0 0 / 16px 16px,
     var(--color);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
 }
 
-.frente img {
+/* Cara del dibujo: el personaje sobre puntitos de su color */
+.panel-dibujo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.panel-dibujo > img {
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -679,7 +744,7 @@ main {
 
 .nombre {
   align-self: center;
-  margin: 4px 0 20px;
+  margin: 18px 0 0;
   padding: 2px 24px 4px;
   font-size: 1.7rem;
   font-weight: 700;
@@ -690,6 +755,36 @@ main {
   border-radius: 999px;
   box-shadow: 4px 4px 0 var(--negro);
   transform: rotate(-3deg);
+}
+
+
+/* Raza, abajo del dibujo */
+.raza {
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  margin: 4px 0 18px;
+  padding: 4px 16px 6px;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--negro);
+  background: var(--blanco);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--negro);
+  transform: rotate(2deg);
+}
+
+.raza-etiqueta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #666;
+}
+
+.raza-valor {
+  font-weight: 700;
 }
 
 /* Botoncito que avisa que la ficha se voltea */
@@ -713,25 +808,23 @@ main {
   transition: transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 
-.personaje:hover .girar-pista svg {
+.personaje:hover .girar-pista svg,
+.personaje:focus-visible .girar-pista svg {
   transform: rotate(180deg);
 }
 
-/* Reverso: la ficha del personaje */
+/* Cara de atrás (la ficha o el reparto, según el giro) */
 .reverso {
-  padding: 16px;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.32) 2px, transparent 2.5px) 0 0 / 16px 16px,
-    var(--color);
   transform: rotateY(180deg);
 }
 
 .ficha {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: calc(100% - 28px);
+  margin: 14px;
   overflow: auto;
-  padding: 18px 20px;
+  padding: 16px 18px;
   color: var(--texto);
   background: var(--blanco);
   border: 3px solid var(--negro);
@@ -741,15 +834,15 @@ main {
 .ficha-cabecera {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 /* Ícono redondo del personaje (icono-reggie.webp, etc.) */
 .avatar {
   flex: none;
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   overflow: hidden;
   background: var(--color);
   border: 3px solid var(--negro);
@@ -771,19 +864,19 @@ main {
 }
 
 .ficha > p {
-  margin: 0 0 14px;
-  font-size: 1rem;
-  line-height: 1.5;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 .ficha dl {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   margin: auto 0 0;
 }
 
 .ficha dl div {
-  padding: 6px 12px 8px;
+  padding: 5px 11px 7px;
   background: color-mix(in srgb, var(--color) 22%, white);
   border-radius: 10px;
 }
@@ -796,9 +889,44 @@ main {
 
 .ficha dd {
   margin: 0;
+  font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--negro);
+}
+
+/* Tercera cara: reparto */
+.ficha-subtitulo {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #666;
+}
+
+.ficha-reparto .reparto {
+  gap: 14px;
+  margin: 8px 0 auto;
+}
+
+.ficha-reparto .reparto div {
+  padding: 12px 14px 14px;
+  border: 3px solid var(--negro);
+  border-radius: 14px;
+}
+
+.ficha-reparto .reparto dd {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Aviso al pie de la ficha y del reparto (lo pone el script) */
+.ficha > .ficha-pista {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: #777;
 }
 
 /* ==========================================================
@@ -903,9 +1031,9 @@ main {
 
 .redes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 40px;
-  max-width: 820px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -987,7 +1115,13 @@ main {
 
 .red-texto {
   display: grid;
+  min-width: 0;
   line-height: 1.25;
+}
+
+/* Nombres de usuario largos se parten en vez de salirse de la tarjeta */
+.red-texto span {
+  overflow-wrap: break-word;
 }
 
 .red-texto strong {
@@ -1011,6 +1145,223 @@ main {
   border: 3px solid var(--negro);
   border-radius: 999px;
   box-shadow: 0 4px 0 var(--negro);
+}
+
+.red-icono-youtube {
+  background: #ff0033;
+}
+
+.red-icono-youtube svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---------- Créditos (redes_sociales.html) ---------- */
+.creditos {
+  max-width: 1040px;
+  margin: 80px auto 0;
+}
+
+.creditos .seccion-titulo {
+  margin-bottom: 24px;
+}
+
+.creditos-panel {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  color: var(--texto);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 26px;
+  box-shadow: 10px 10px 0 var(--morado-oscuro);
+  overflow: hidden;
+}
+
+.credito-grupo {
+  padding: 26px 28px 30px;
+}
+
+/* Producción ocupa todo el ancho; Doblaje y Arte van debajo, lado a lado */
+.credito-produccion {
+  grid-column: 1 / -1;
+  border-bottom: 3px dashed rgba(11, 11, 18, 0.25);
+}
+
+.credito-grupo + .credito-grupo + .credito-grupo {
+  border-left: 3px dashed rgba(11, 11, 18, 0.25);
+}
+
+.credito-grupo h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--negro);
+}
+
+.credito-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  color: var(--negro);
+  background: var(--color);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--negro);
+}
+
+.credito-icono svg {
+  width: 24px;
+  height: 24px;
+}
+
+.credito-grupo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credito-grupo > ul {
+  display: grid;
+  gap: 12px;
+}
+
+.credito-grupo > ul > li {
+  display: grid;
+  line-height: 1.3;
+}
+
+/* Producción: una mini ficha por persona */
+.credito-grupo > ul.personas {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.persona {
+  align-content: start;
+  padding: 14px 16px 16px;
+  background: color-mix(in srgb, var(--color) 18%, white);
+  border: 3px solid var(--negro);
+  border-radius: 16px;
+}
+
+.persona .credito-nombre {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid color-mix(in srgb, var(--color) 70%, var(--negro));
+}
+
+.persona-roles {
+  display: grid;
+  gap: 2px;
+}
+
+.persona-roles li {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: #444;
+}
+
+.credito-nombre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--negro);
+}
+
+.credito-rol {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #666;
+}
+
+/* Arte: cada artista con sus redes en pastillas */
+.credito-grupo > ul.lista-arte {
+  gap: 18px;
+}
+
+.artista-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px !important;
+}
+
+.artista-redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 5px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--negro);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--color) 30%, white);
+  border: 2px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 var(--negro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Flechita de "se abre afuera" después de cada red */
+.artista-redes a::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg) translate(-1px, 1px);
+}
+
+.artista-redes a:hover {
+  background: var(--color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--negro);
+}
+
+.artista-redes a:focus-visible {
+  outline: 3px solid var(--morado-oscuro);
+  outline-offset: 2px;
+}
+
+.artista-redes .credito-pendiente {
+  font-size: 0.9rem;
+}
+
+/* Doblaje: voces en dos columnas, con el personaje debajo */
+.credito-grupo > ul.lista-doblaje {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px 24px;
+}
+
+/* Doblaje: "Personaje" debajo de la voz */
+.lista-doblaje .credito-rol::before {
+  content: "Voz de ";
+  font-weight: 400;
+}
+
+.credito-pendiente {
+  font-weight: 600;
+  font-style: italic;
+  color: #888;
+}
+
+@media (max-width: 760px) {
+  .creditos-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .credito-grupo + .credito-grupo + .credito-grupo {
+    border-left: 0;
+    border-top: 3px dashed rgba(11, 11, 18, 0.25);
+  }
+
+  .credito-grupo {
+    padding: 22px 20px 26px;
+  }
 }
 
 /* ==========================================================
@@ -1298,6 +1649,450 @@ main {
 .avatar-recorte img {
   object-fit: contain;
   transform: scale(1.7) translateY(18%);
+}
+
+/* ==========================================================
+   INICIO: sinopsis con Reggie y Rei a los lados
+   ========================================================== */
+.sinopsis {
+  margin-top: 12px;
+}
+
+.sinopsis .seccion-titulo {
+  margin-bottom: 8px;
+}
+
+.sinopsis-escena {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.sinopsis-pj {
+  position: absolute;
+  bottom: -18px;
+  z-index: 1;
+  width: 270px;
+  filter: drop-shadow(6px 6px 0 rgba(11, 11, 18, 0.55));
+  pointer-events: none;
+}
+
+/* Cada uno se asoma por una esquina de abajo del recuadro */
+.sinopsis-pj-izq {
+  right: calc(100% - 40px);
+  transform: rotate(-4deg);
+}
+
+.sinopsis-pj-der {
+  left: calc(100% - 40px);
+  transform: rotate(4deg) scaleX(-1);
+}
+
+.sinopsis-globo {
+  overflow: hidden;
+  color: var(--texto);
+  background:
+    radial-gradient(circle, rgba(58, 180, 255, 0.14) 2px, transparent 2.5px) 0 0 / 18px 18px,
+    var(--blanco);
+  border: var(--borde);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--azul), 10px 10px 0 4px var(--negro);
+}
+
+.lamina p {
+  max-width: 60ch;
+  margin: 0 0 14px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.lamina p:last-child {
+  margin-bottom: 0;
+}
+
+.sinopsis-entrada {
+  font-size: 1.35rem !important;
+  font-weight: 600;
+  line-height: 1.45 !important;
+  color: var(--negro);
+}
+
+/* ---------- Carrusel de la sinopsis ---------- */
+.carrusel-marco {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.carrusel-pista {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+/* El recuadro toma la altura de la lámina visible (la pone el script) */
+.sinopsis-globo {
+  transition: height 0.4s ease;
+}
+
+.lamina {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 32px 52px 30px;
+}
+
+/* Flechas a los lados, junto a Reggie y Rei */
+.carrusel-flecha {
+  position: absolute;
+  top: min(50%, 190px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  padding: 0;
+  color: var(--negro);
+  background: var(--amarillo);
+  border: var(--borde);
+  border-radius: 50%;
+  box-shadow: 0 5px 0 var(--negro);
+  cursor: pointer;
+  filter: url(#trazo-a-mano);   /* borde irregular, como dibujado */
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carrusel-flecha svg {
+  width: 26px;
+  height: 26px;
+}
+
+.carrusel-anterior { left: -27px; }
+.carrusel-siguiente { right: -27px; }
+
+.carrusel-flecha:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--negro);
+}
+
+.carrusel-flecha:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--negro);
+}
+
+.carrusel-flecha:focus-visible,
+.carrusel-punto:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
+}
+
+/* Indicador: estrellitas como la del logo; la actual, amarilla y más grande */
+.carrusel-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.carrusel-punto {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--blanco);
+  border: 0;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+}
+
+.carrusel-punto:hover {
+  opacity: 0.85;
+}
+
+.carrusel-punto[aria-current="true"] {
+  background: var(--amarillo);
+  opacity: 1;
+  transform: scale(1.5) rotate(-10deg);
+}
+
+/* Lámina de razas: tarjetas en dos columnas, cada raza con su color e ícono */
+.razas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Color de cada raza (una raza nueva sin color usa el azul) */
+.raza-btn,
+.raza-detalle { --raza: var(--azul); }
+[aria-controls="raza-humanos"],       #raza-humanos       { --raza: var(--azul); }
+[aria-controls="raza-vampiros"],      #raza-vampiros      { --raza: var(--rojo); }
+[aria-controls="raza-semihumanos"],   #raza-semihumanos   { --raza: var(--naranja); }
+[aria-controls="raza-personas-lobo"], #raza-personas-lobo { --raza: var(--morado); }
+[aria-controls="raza-elfos"],         #raza-elfos         { --raza: var(--verde); }
+[aria-controls="raza-enanos"],        #raza-enanos        { --raza: #c98a5a; }
+[aria-controls="raza-angeles"],       #raza-angeles       { --raza: #ff9ed2; }
+[aria-controls="raza-dioses"],        #raza-dioses        { --raza: var(--amarillo); }
+
+.raza-btn {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 1px;
+  align-items: center;
+  align-content: center;   /* el texto queda junto aunque la tarjeta sea más alta */
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  font-family: var(--fuente);
+  text-align: left;
+  color: var(--texto);
+  background: color-mix(in srgb, var(--raza) 14%, white);
+  border: 2.5px solid var(--negro);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.raza-btn:hover {
+  background: color-mix(in srgb, var(--raza) 28%, white);
+}
+
+.raza-btn:focus-visible {
+  outline: 3px solid var(--morado-oscuro);
+  outline-offset: 3px;
+}
+
+/* La raza abierta se llena de su color */
+.raza-btn[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--raza) 60%, white);
+}
+
+/* Ícono en un círculo del color de la raza */
+.raza-icono {
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--negro);
+  background: var(--raza);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.raza-icono svg {
+  width: 28px;
+  height: 28px;
+}
+
+.raza-btn:hover .raza-icono {
+  transform: rotate(-10deg) scale(1.06);
+}
+
+.raza-nombre {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--negro);
+}
+
+.raza-resumen {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.raza-leer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--negro);
+}
+
+/* Flechita que gira al abrir */
+.raza-leer::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.raza-btn[aria-expanded="true"] .raza-leer::after {
+  transform: rotate(-135deg) translate(-2px, 0);
+}
+
+/* El texto de una raza cubre toda la lámina, con botón para cerrar */
+.lamina {
+  position: relative;
+}
+
+.raza-detalle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: auto;
+  padding: 30px 52px 30px;
+  background: var(--blanco);
+  animation: raza-abrir 0.3s ease-out;
+}
+
+.raza-detalle h3 {
+  display: inline-block;
+  margin: 0 56px 14px 0;
+  padding: 2px 18px 4px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--negro);
+  background: var(--raza);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--negro);
+  transform: rotate(-2deg);
+}
+
+.lamina .raza-detalle p {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+}
+
+.lamina .raza-detalle p:last-child {
+  margin-bottom: 0;
+}
+
+.raza-cerrar {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--negro);
+  background: var(--blanco);
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--negro);
+  cursor: pointer;
+}
+
+.raza-cerrar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.raza-cerrar:hover {
+  background: var(--amarillo);
+}
+
+.raza-cerrar:focus-visible {
+  outline: 3px solid var(--morado-oscuro);
+  outline-offset: 3px;
+}
+
+@keyframes raza-abrir {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 600px) {
+  .raza-detalle {
+    padding: 24px 30px;
+  }
+
+  .raza-cerrar {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-pista,
+  .sinopsis-globo {
+    transition: none;
+  }
+
+  .raza-detalle {
+    animation: none;
+  }
+}
+
+/* Sin espacio a los lados: Reggie y Rei se asoman por encima del recuadro */
+@media (max-width: 1180px) {
+  .sinopsis-escena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 640px;
+  }
+
+  .sinopsis-pj {
+    position: relative;
+    inset: auto;           /* anula los desplazamientos de la vista ancha */
+    z-index: 1;
+    justify-self: center;
+    width: min(220px, 100%);
+    margin-bottom: -34px;
+  }
+
+  /* Reggie se asoma arriba a la izquierda y Rei arriba a la derecha,
+     los dos con los pies tapados por el recuadro */
+  .sinopsis-pj-izq {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .sinopsis-pj-der {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .carrusel-marco {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    z-index: 2;            /* el recuadro va por delante y les tapa los pies */
+  }
+}
+
+/* Pantallas medianas: hay espacio a los lados, así que Rei vuelve
+   a la derecha del panel como en computador (Reggie sigue arriba) */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .sinopsis-pj-der {
+    position: absolute;
+    inset: auto;
+    left: calc(100% - 30px);
+    bottom: 6px;
+    width: min(220px, calc((100vw - 640px) / 2 + 10px));
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .razas {
+    grid-template-columns: 1fr;
+  }
+
+  .lamina {
+    padding: 26px 30px 24px;
+  }
+
+  .carrusel-flecha {
+    width: 44px;
+    height: 44px;
+  }
+
+  .carrusel-anterior { left: -14px; }
+  .carrusel-siguiente { right: -14px; }
 }
 
 /* ---------- Pie de página ---------- */

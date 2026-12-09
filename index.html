@@ -18,6 +18,14 @@
 </head>
 <body>
 
+  <!-- Filtro que hace que las flechas del carrusel se vean dibujadas a mano -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="trazo-a-mano">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <nav aria-label="Menú principal">
     <a href="index.html" aria-current="page">Sobre Helpies</a>
     <a href="personajes.html">Personajes</a>
@@ -31,15 +39,306 @@
 
     <img class="hero" src="helpies-logo.png" alt="Logotipo colorido de THE HELPies: una estrella amarilla, dos gatos y un murciélago rodean el nombre; debajo aparece el texto ¡ALEGRÍA A DOMICILIO!.">
 
-    <section class="panel">
-      <h3>Sección 1</h3>
-      <br><br><br><br><br>
+    <!-- Carrusel: Reggie y Rei a los lados, flechas para pasar de lámina.
+         Para agregar una lámina, copia un <article class="lamina"> completo;
+         el título grande de arriba sale de su data-titulo. -->
+    <section class="sinopsis" aria-roledescription="carrusel" aria-labelledby="titulo-sinopsis">
+      <h2 id="titulo-sinopsis" class="seccion-titulo" aria-live="polite">¿De qué trata?</h2>
+
+      <div class="sinopsis-escena">
+        <img class="sinopsis-pj sinopsis-pj-izq" src="Reggie.png" alt="Reggie">
+
+        <div class="carrusel-marco">
+          <button class="carrusel-flecha carrusel-anterior" type="button" aria-label="Lámina anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+
+          <div class="sinopsis-globo">
+            <div class="carrusel-pista">
+
+              <!-- ===== Lámina 1 ===== -->
+              <article class="lamina" data-titulo="¿De qué trata?" aria-roledescription="lámina" aria-label="1 de 3">
+                  <p class="sinopsis-entrada">SMILE, una empresa que se dedica a ayudar a las personas, tiene a dos empleados particularmente dedicados a su labor: Reggie y Rei.</p>
+                  <p>Nuestros pintorescos protagonistas van de cliente en cliente ayudando a sus pacientes mientras lidian con las extrañezas de su mundo. Vampiros, hombres lobo y todo tipo de seres mágicos serán solo una pequeña parte de lo que encontrarán mientras hacen tratos para solucionar los problemas de sus clientes de maneras que solo algunas veces resultan realmente ortodoxas.</p>
+              </article>
+              <!-- ===== Lámina 3: el mundo ( ===== -->
+              <article class="lamina" data-titulo="El mundo" aria-roledescription="lámina" aria-label="3 de 3">
+                <p class="sinopsis-entrada">Historia</p>
+                <p>Por escribir.</p>
+              </article>
+              <!-- ===== Lámina 2: razas (TEXTO PENDIENTE) ===== -->
+              <article class="lamina" data-titulo="Las razas" aria-roledescription="lámina" aria-label="2 de 3">
+                <p class="sinopsis-entrada">Toca una raza para leer más sobre ella.</p>
+                <!-- Cada raza es un botón (arriba) con su texto largo (abajo).
+                     Para agregar una raza, copia el <li> del botón Y el <div class="raza-detalle">,
+                     y cambia en los dos el mismo id (por ejemplo raza-vampiros).
+                     El botón abre su texto; tocarlo otra vez lo cierra. -->
+                <ul class="razas">
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-humanos">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-7.5 7.5-7.5s7.5 3.3 7.5 7.5"/></svg></span>
+                      <span class="raza-nombre">Humanos</span>
+                      <span class="raza-resumen">La raza más común, sin poder mágico.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-vampiros">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5l-1.6-2.3-.4 2.6C7.6 9.3 5 10.2 2.5 12.6c1.9-.3 3.2.2 4 1.4 1-.9 2.4-1.1 3.5-.5.6 1.4 1.2 2.6 2 3.5.8-.9 1.4-2.1 2-3.5 1.1-.6 2.5-.4 3.5.5.8-1.2 2.1-1.7 4-1.4C19 10.2 16.4 9.3 14 9.8l-.4-2.6z"/></svg></span>
+                      <span class="raza-nombre">Vampiros</span>
+                      <span class="raza-resumen">Demoníacos, sobrehumanos y sensibles al sol.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-semihumanos">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20V7.5l4.5 3.5h6l4.5-3.5V20z"/><path d="M9.5 15h.01M14.5 15h.01"/><path d="M11 17.5h2"/></svg></span>
+                      <span class="raza-nombre">Semi-humanos</span>
+                      <span class="raza-resumen">Humanos con rasgos animales gracias a la magia.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-personas-lobo">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/></svg></span>
+                      <span class="raza-nombre">Personas Lobo</span>
+                      <span class="raza-resumen">Una especie antigua de cultura muy arraigada.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-elfos">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 10.5 10.5 5 20 4c-.8 9.4-6.3 15.5-15 15.5z"/><path d="M5 19.5l8.5-8.5"/></svg></span>
+                      <span class="raza-nombre">Elfos</span>
+                      <span class="raza-resumen">La raza con más poder mágico y social.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-enanos">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.8l6.7 6.7-2.6 2.6-6.7-6.7z"/><path d="M12.4 9.6L3.8 18.2l2 2 8.6-8.6"/></svg></span>
+                      <span class="raza-nombre">Enanos</span>
+                      <span class="raza-resumen">Resilientes y amigables, vienen de las costas.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-angeles">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="4.8" rx="5" ry="1.8"/><path d="M12 11.5c-2.2-2-6.3-2.6-9.2-1.1 1 4.2 4.2 7.3 9.2 7.3s8.2-3.1 9.2-7.3c-2.9-1.5-7-.9-9.2 1.1z"/></svg></span>
+                      <span class="raza-nombre">Ángeles</span>
+                      <span class="raza-resumen">Mensajeros de los Dioses, disfrazados de peluches.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="raza-btn" type="button" aria-expanded="false" aria-controls="raza-dioses">
+                      <span class="raza-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>
+                      <span class="raza-nombre">Dioses</span>
+                      <span class="raza-resumen">Seres divinos que controlan el destino de los mortales.</span>
+                      <span class="raza-leer">Leer más</span>
+                    </button>
+                  </li>
+                </ul>
+
+                <div class="raza-detalle" id="raza-humanos" hidden>
+                  <h3>Humanos</h3>
+                  <p>La raza ancestral y la única que no posee poder mágico en lo absoluto. Son la raza más común. Pero debido a la conexión con la magia innata de las personas se ha visto una disminución en ellos debido al creciente número de apariciones de Semihumanos.</p>
+                </div>
+
+                <div class="raza-detalle" id="raza-vampiros" hidden>
+                  <h3>Vampiros</h3>
+                  <p>Los vampiros son seres humanoides-demoníacos que viven en entornos solitarios, poseen capacidades sobrehumanas generales (súper fuerza, velocidad, oído, olfato, visión, etc.) y la capacidad para convertirse en murciélago.</p>
+                  <p>Son incapaces de entrar a un lugar a menos de que sean invitados. Además, tienen una alta vulnerabilidad al sol: no sufren daños directos e irreparables, sin embargo, el contacto con el sol puede generar cambios en su apariencia, malestar, sentimiento de debilidad general, debilitamiento de su sistema inmune y sentimiento de perdición inminente.</p>
+                  <p>Se llevan mal con los hombres lobo.</p>
+                  <p>Se alimentan de comidas de color rojo, no solo de sangre.</p>
+                </div>
+
+                <div class="raza-detalle" id="raza-semihumanos" hidden>
+                  <h3>Semi-humanos</h3>
+                  <p>Los semi-humanos son humanos que, por diversas razones, gracias a tener cierta conexión mágica desarrollaron características animales. Abarcan un amplio rango de diferencias físicas y de comportamiento con los humanos regulares, y pueden ir desde ser personas normales con ciertas características y comportamientos de animales (orejas, colas, pelo, escamas, capacidades, comportamientos o dietas similares a las de los animales con los que comparten rasgos, etc.) hasta humanoides con rasgos mayoritariamente animales, similares a hombres lobo (quienes son una especie diferente).</p>
+                  <p>Los Semi-humanos viven en su mayoría integrados con la sociedad, y viven sus vidas como humanos normales con necesidades particulares. Sin embargo, existen grupos de Semi-humanos que no buscan tener relación alguna con la sociedad organizada y viven alejados, conviviendo principalmente con la naturaleza y otros Semi-humanos. Nótese que esto no se limita a los Semi-humanos con más características de animal: simplemente es una rama de vida que algunos deciden tomar en pro de su propia tranquilidad y comodidad.</p>
+                </div>
+
+                <div class="raza-detalle" id="raza-personas-lobo" hidden>
+                  <h3>Personas Lobo</h3>
+                  <p>Humanoides con características de lobo. A diferencia de los Semi-humanos, que son una especie relativamente reciente, las Personas Lobo existen desde hace muchísimo tiempo y tienen una cultura muy fuerte y presente. Sin embargo, están muy arraigados a ella y debido a eso suelen estar duramente en contra de cualquier cosa que no les parezca correcta según su visión del mundo. Se suelen llevar muy mal con los vampiros y tienden a recurrir a la agresividad al no entender algo.</p>
+                  <p>Tienen las habilidades generales de una Persona Lobo de la ficción (súper velocidad, súper olfato, súper fuerza, súper oído, etc.) y son débiles a ser golpeados con cualquier cosa hecha de plata, pues sus propiedades provocan sensibilidad en su piel.</p>
+                </div>
+
+                <div class="raza-detalle" id="raza-elfos" hidden>
+                  <h3>Elfos</h3>
+                  <p>Una raza mágica ancestral que tiene una mafia en todo Sunset Valley. Tienden a ser sumamente discriminatorios en contra del resto de criaturas mágicas y humanos.</p>
+                  <p>En la actualidad, existen elfos que están en contra de la discriminación que su especie lleva ejerciendo sobre las demás especies por años; sin embargo, siguen viviendo en la Zona Élfica porque ahí han estado toda la vida. Son la raza humanoide de más alto poder mágico y social que hay.</p>
+                </div>
+
+                <div class="raza-detalle" id="raza-enanos" hidden>
+                  <h3>Enanos</h3>
+                  <p>Una raza proveniente de las zonas costeras. Son pequeños de estatura, bastante amigables y fáciles de aproximar. Suelen elegir trabajos de fuerza como minería y herrería, o relacionados con construcción de todo tipo.</p>
+                  <p>Los enanos son sumamente resilientes, agradables y decididos; no obstante, es algo difícil avistar alguno fuera de las zonas costeras o lugares muy centrales de Sunset Valley. La mayoría suelen provenir de Bay City. Son una raza con poder mágico limitado.</p>
+                </div>
+                <div class="raza-detalle" id="raza-angeles" hidden>
+                  <h3>Ángeles</h3>
+                  <p>Mensajeros que escuchan y envían las peticiones de los habitantes del mundo a los Dioses para que estos las cumplan.</p>
+                  <p>Estos toman la apariencia de peluches y juguetes para poder cuidar a la humanidad y Semi-Humanidad desde cerca, pero desapercibidos.</p>
+                </div>
+                
+                <div class="raza-detalle" id="raza-dioses" hidden>
+                  <h3>Dioses</h3>
+                  <p>Hay 3 Diosas principales. Aerith, la diosa de los humanos. Irimë, la diosa de los elfos, y Eris, la diosa de todos los humanos.</p>
+                  <p>Las tres son encargadas de mantener la paz y orden en todo el mundo y escuchar los rezos de cada raza.</p>
+                </div>
+
+
+              </article>
+
+
+
+            </div>
+          </div>
+
+          <button class="carrusel-flecha carrusel-siguiente" type="button" aria-label="Lámina siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <img class="sinopsis-pj sinopsis-pj-der" src="Rei.png" alt="Rei">
+      </div>
+
+      <!-- Puntitos: los crea el script, uno por lámina -->
+      <div class="carrusel-puntos"></div>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Helpíes Todos los derechos reservados. Bakedbear Productions</p>
   </footer>
+
+  <!-- Carrusel de la página de inicio -->
+  <script>
+    (function () {
+      var carrusel = document.querySelector('.sinopsis');
+      if (!carrusel) return;
+      var pista = carrusel.querySelector('.carrusel-pista');
+      var laminas = carrusel.querySelectorAll('.lamina');
+      var titulo = carrusel.querySelector('#titulo-sinopsis');
+      var puntos = carrusel.querySelector('.carrusel-puntos');
+      var actual = 0;
+      var globo = carrusel.querySelector('.sinopsis-globo');
+
+      // El recuadro se ajusta a la altura de la lámina que se está viendo
+      function ajustarAltura() {
+        globo.style.height = laminas[actual].offsetHeight + 'px';
+      }
+      if (window.ResizeObserver) {
+        var observador = new ResizeObserver(ajustarAltura);
+        laminas.forEach(function (l) { observador.observe(l); });
+      }
+      window.addEventListener('resize', ajustarAltura);
+
+      laminas.forEach(function (lamina, i) {
+        lamina.setAttribute('aria-label', (i + 1) + ' de ' + laminas.length);
+        var punto = document.createElement('button');
+        punto.type = 'button';
+        punto.className = 'carrusel-punto';
+        punto.setAttribute('aria-label', 'Ir a: ' + lamina.dataset.titulo);
+        punto.addEventListener('click', function () { ir(i); });
+        puntos.appendChild(punto);
+      });
+
+      function ir(i) {
+        actual = (i + laminas.length) % laminas.length;   // da la vuelta al llegar al final
+        pista.style.transform = 'translateX(' + (-100 * actual) + '%)';
+        titulo.textContent = laminas[actual].dataset.titulo;
+        laminas.forEach(function (lamina, k) {
+          var visible = k === actual;
+          lamina.setAttribute('aria-hidden', visible ? 'false' : 'true');
+          lamina.inert = !visible;
+        });
+        puntos.querySelectorAll('.carrusel-punto').forEach(function (p, k) {
+          p.setAttribute('aria-current', k === actual ? 'true' : 'false');
+        });
+        cerrarRazas(false);
+      }
+
+      function cerrarRazas(devolverFoco) {
+        carrusel.querySelectorAll('.raza-btn').forEach(function (otro) {
+          otro.setAttribute('aria-expanded', 'false');
+          var d = document.getElementById(otro.getAttribute('aria-controls'));
+          if (d) {
+            d.hidden = true;
+            d.closest('.lamina').style.minHeight = '';
+          }
+        });
+        if (devolverFoco && botonAbierto) botonAbierto.focus({ preventScroll: true });
+        botonAbierto = null;
+        ajustarAltura();
+      }
+
+      carrusel.querySelector('.carrusel-anterior').addEventListener('click', function () { ir(actual - 1); });
+      carrusel.querySelector('.carrusel-siguiente').addEventListener('click', function () { ir(actual + 1); });
+
+      // Flechas del teclado cuando el foco está dentro del carrusel
+      carrusel.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') ir(actual - 1);
+        if (e.key === 'ArrowRight') ir(actual + 1);
+      });
+
+      // Deslizar con el dedo en celular
+      var inicioX = null;
+      pista.addEventListener('touchstart', function (e) { inicioX = e.touches[0].clientX; }, { passive: true });
+      pista.addEventListener('touchend', function (e) {
+        if (inicioX === null) return;
+        var dx = e.changedTouches[0].clientX - inicioX;
+        if (Math.abs(dx) > 50) ir(actual + (dx < 0 ? 1 : -1));
+        inicioX = null;
+      });
+
+      // Razas: cada botón abre su texto, que cubre toda la lámina.
+      // La X (o la tecla Esc) lo cierra y vuelve a la lista.
+      var botonesRaza = carrusel.querySelectorAll('.raza-btn');
+      var botonAbierto = null;
+
+      carrusel.querySelectorAll('.raza-detalle').forEach(function (detalle) {
+        var cerrar = document.createElement('button');
+        cerrar.type = 'button';
+        cerrar.className = 'raza-cerrar';
+        cerrar.setAttribute('aria-label', 'Cerrar y volver a las razas');
+        cerrar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        cerrar.addEventListener('click', function () { cerrarRazas(true); });
+        detalle.prepend(cerrar);
+      });
+
+      botonesRaza.forEach(function (boton) {
+        boton.addEventListener('click', function () {
+          cerrarRazas(false);
+          var detalle = document.getElementById(boton.getAttribute('aria-controls'));
+          if (!detalle) return;
+          boton.setAttribute('aria-expanded', 'true');
+          botonAbierto = boton;
+          detalle.hidden = false;
+          // si el texto es más largo que la lámina, la lámina crece para que quepa
+          var lamina = detalle.closest('.lamina');
+          lamina.style.minHeight = '';
+          if (detalle.scrollHeight > lamina.offsetHeight) {
+            lamina.style.minHeight = detalle.scrollHeight + 'px';
+          }
+          ajustarAltura();
+          detalle.querySelector('.raza-cerrar').focus({ preventScroll: true });
+          // en celular, subir hasta el comienzo del texto
+          var arriba = lamina.getBoundingClientRect().top;
+          if (arriba < 0 || arriba > window.innerHeight * 0.6) {
+            lamina.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      carrusel.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && botonAbierto) cerrarRazas(true);
+      });
+
+      ir(0);
+    })();
+  </script>
 
 </body>
 </html>
